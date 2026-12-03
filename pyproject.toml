@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "system-design-in-code"
+version = "0.1.0"
+description = "System design building blocks in small, readable, tested Python."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Sohail Saifi" }]
+keywords = ["system design", "interview", "distributed systems", "algorithms"]
+classifiers = [
+    "Intended Audience :: Education",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Education",
+]
+# No runtime dependencies: everything uses the Python standard library.
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.urls]
+Repository = "https://github.com/Sohailsaifi/system-design-in-code"
+
+[tool.setuptools.packages.find]
+include = ["blocks*"]
+
+[tool.pytest.ini_options]
+testpaths = ["blocks"]
+pythonpath = ["."]
+# The code examples in every block README are run as doctests, so they can
+# never drift away from what the code really does.
+addopts = "--doctest-glob=README.md"
